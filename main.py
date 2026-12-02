@@ -83,7 +83,7 @@ def on_batch(state, batch):
     if r is None or lower is None:
         return []
     if r < RSI_ENTRY_BELOW and closes[-1] < lower:
-        notional = min(state.weight_room(SYMBOL) * FRAC, state.cash)
+        notional = min(int(state.weight_room(SYMBOL) * FRAC), state.cash)
         if notional < 1_000_000:  # fees.min_notional_quote_units (u64 decimal string)
             return []
         return [{
